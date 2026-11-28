@@ -437,17 +437,17 @@ const MyAccount=()=>{
                                 <div className={`flex flex-row space-x-4 p-4 ${isDark ? 'bg-gradient-to-r from-gray-800 to-gray-700 hover:from-gray-700 hover:to-gray-600 border-indigo-500' : 'bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 border-indigo-600'} transition-all duration-300 cursor-pointer border-l-4`}>
                                     <CardTravelIcon className={`${isDark ? 'text-indigo-400' : 'text-indigo-600'} my-auto`}/>
                                     <div className="flex flex-col">
-                                        <h1 className={`font-bold ${isDark ? 'text-gray-200' : 'text-gray-800'}`}>My Trips</h1>
-                                        <h4 className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>See booking details, cancel or modify bookings</h4>
+                                        <h1 className={`font-bold ${isDark ? 'text-white' : 'text-gray-800'}`}>My Trips</h1>
+                                        <h4 className={`text-sm ${isDark ? 'text-gray-200' : 'text-gray-600'}`}>See booking details, cancel or modify bookings</h4>
                                     </div>
                                 </div>
                             </Link>
                         </Popover>
-                        <KeyboardArrowRightIcon className={isDark ? 'text-gray-500' : 'text-gray-400'}/>
-                        <h1 className={isDark ? 'text-gray-400 font-medium' : 'text-gray-600 font-medium'}>My Profile</h1>
+                        <KeyboardArrowRightIcon className={isDark ? 'text-indigo-200' : 'text-gray-400'}/>
+                        <h1 className={isDark ? 'text-indigo-200 font-medium' : 'text-gray-600 font-medium'}>My Profile</h1>
                     </div>
-                    <h1 className={`text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent`}>Profile Settings</h1>
-                    <p className={isDark ? 'text-gray-400 mt-2' : 'text-gray-600 mt-2'}>Manage your personal information and account details</p>
+                    <h1 className={`text-3xl md:text-4xl font-bold bg-gradient-to-r ${isDark ? 'from-indigo-300 to-purple-300' : 'from-indigo-600 to-purple-600'} bg-clip-text text-transparent`}>Profile Settings</h1>
+                    <p className={isDark ? 'text-gray-100 mt-2' : 'text-gray-600 mt-2'}>Manage your personal information and account details</p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -497,20 +497,20 @@ const MyAccount=()=>{
                             <div className="p-4 space-y-2">
                                 <button 
                                     onClick={handleProfile}
-                                    className="w-full flex items-center gap-3 px-4 py-2.5 bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 rounded-lg font-semibold hover:from-indigo-100 hover:to-purple-100 transition-all duration-300 border-l-4 border-indigo-600"
+                                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 border-l-4 ${isDark ? 'bg-indigo-900/60 text-white border-indigo-400 hover:bg-indigo-900/80' : 'bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 hover:from-indigo-100 hover:to-purple-100 border-indigo-600'}`}
                                 >
                                     <AccountCircleIcon className="text-lg"/>
                                     <span>Profile</span>
                                 </button>
                                 <Link to='/mytrips' className="block">
-                                    <button className="w-full flex items-center gap-3 px-4 py-2.5 text-gray-700 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300">
+                                    <button className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 ${isDark ? 'text-gray-100 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100'}`}>
                                         <CardTravelIcon className="text-lg"/>
                                         <span>My Trips</span>
                                     </button>
                                 </Link>
                                 <button 
                                     onClick={handleLogout}
-                                    className="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 rounded-lg font-semibold hover:bg-red-50 transition-all duration-300"
+                                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 ${isDark ? 'text-red-400 hover:bg-red-900/30' : 'text-red-600 hover:bg-red-50'}`}
                                 >
                                     <LogoutIcon className="text-lg"/>
                                     <span>Logout</span>
@@ -696,7 +696,7 @@ const MyAccount=()=>{
                                             type="file"
                                             accept="image/*"
                                             onChange={handleImageUpload}
-                                            className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"
+                                            className={`block w-full text-sm ${isDark ? 'text-gray-100' : 'text-gray-500'} file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer`}
                                         />
                                     </div>
                                     

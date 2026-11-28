@@ -20,7 +20,8 @@ export async function handleHotelBookGetData(req,res){
 }
 
 export async function handleHotelBookPostData(req,res){
-    const {email,category,location,checkinDate,checkoutDate,room,price,numberOfRooms,numberOfNights}=req.body;
+    const {email,category,location,checkinDate,checkoutDate,room,rooms,price,numberOfRooms,numberOfNights}=req.body;
+    const resolvedRooms = room ?? rooms ?? "1";
  
     const data={
          email:email,
@@ -28,8 +29,8 @@ export async function handleHotelBookPostData(req,res){
          location:location,
          checkinDate:checkinDate,
          checkoutDate:checkoutDate,
-         rooms:room,
-         numberOfRooms:numberOfRooms || 1,
+         rooms:String(resolvedRooms),
+         numberOfRooms:numberOfRooms || parseInt(resolvedRooms, 10) || 1,
          numberOfNights:numberOfNights || 1,
          price:price || 1500
     }

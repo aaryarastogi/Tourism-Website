@@ -49,8 +49,8 @@ const MyTrips=()=>{
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">
-                    <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">My Bookings</h1>
-                    <p className={isDark ? 'text-gray-400' : 'text-gray-600'}>Manage all your travel bookings in one place</p>
+                    <h1 className={`text-3xl md:text-4xl font-bold bg-gradient-to-r ${isDark ? 'from-indigo-300 to-purple-300' : 'from-indigo-600 to-purple-600'} bg-clip-text text-transparent mb-2`}>My Bookings</h1>
+                    <p className={isDark ? 'text-gray-100' : 'text-gray-600'}>Manage all your travel bookings in one place</p>
                 </div>
             
                 {/* Tabs */}
@@ -59,7 +59,7 @@ const MyTrips=()=>{
                     className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                         flights 
                             ? 'bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg transform scale-105' 
-                            : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
+                            : isDark ? 'text-gray-100 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
                     }`}
                     onClick={handleFlights}
                   >
@@ -69,7 +69,7 @@ const MyTrips=()=>{
                     className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                         trains 
                             ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg transform scale-105' 
-                            : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
+                            : isDark ? 'text-gray-100 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
                     }`}
                     onClick={handleTrains}
                   >
@@ -79,7 +79,7 @@ const MyTrips=()=>{
                     className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                         hotels 
                             ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-lg transform scale-105' 
-                            : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
+                            : isDark ? 'text-gray-100 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
                     }`}
                     onClick={handleHotels}
                   >
@@ -89,7 +89,7 @@ const MyTrips=()=>{
                     className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                         cabs 
                             ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-lg transform scale-105' 
-                            : isDark ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
+                            : isDark ? 'text-gray-100 hover:bg-gray-700' : 'text-gray-600 hover:bg-gray-100'
                     }`}
                     onClick={handleCabs}
                   >

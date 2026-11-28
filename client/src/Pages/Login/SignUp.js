@@ -6,7 +6,8 @@ import { Link, useNavigate } from "react-router-dom";
 import {GoogleLogin , GoogleOAuthProvider} from '@react-oauth/google';
 import {motion} from 'framer-motion'
 import backend_url from "../../config";
-import {jwtDecode} from "jwt-decode";
+import LoadingFallback from "../../components/LoadingFallback";
+import { authenticateWithGoogle } from "../../Auth/Auth";
 
 const EmailStyling=styled(TextField)(({ theme }) => ({
   width: '15rem',
@@ -41,10 +42,12 @@ const Login=()=>{
     const[username,setUsername]=useState('');
     const[email,setEmail]=useState('');
     const[password,setPassword]=useState('');
-    const[phoneNumber,setPhoneNumber]=useState();
+    const[phoneNumber,setPhoneNumber]=useState('');
+    const[loading,setLoading]=useState(false);
 
     const submitSignup = async (e) => {
         e.preventDefault();
+        if (loading) return;
         if (!username || !email || !password || !phoneNumber) {
             alert("All fields are required!");
             return;
@@ -61,6 +64,7 @@ const Login=()=>{
             alert("Phone number must be 10 digits");
             return;
         }
+        setLoading(true);
         try {
         const res = await axios.post(`${backend_url}/signup`, {
             username,
@@ -81,50 +85,34 @@ const Login=()=>{
         } catch (err) {
         console.log(err);
         alert("Something went wrong");
+        } finally {
+        setLoading(false);
         }
     };
 
 
     let login = false;
 
-    const responseSuccessGoogle = async (credentialResponse) => {
-        try {
-            console.log("Google credential:", credentialResponse);
-
-            const { credential } = credentialResponse; 
-            const decoded = jwtDecode(credential);
-            console.log("Decoded user:", decoded);
-
-            const res = await fetch(`${backend_url}/api/authenticate`, {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${credential}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ token: credential }), 
-            });
-
-            const data = await res.json();
-            console.log("Server response:", data);
-
-            if (data.success) {
-                localStorage.setItem("token", data.token);
-                localStorage.setItem("login", true);
-                history("/", { state: { id: data.user.username, login: true } });
-                window.location.reload();
-            } else {
-                console.error("Authentication failed:", data.message);
-            }
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    };
+    const responseSuccessGoogle = (credentialResponse) =>
+        authenticateWithGoogle({
+            credentialResponse,
+            navigate: history,
+            setLoading,
+            isLoading: loading,
+        });
 
     const responseFailureGoogle = () => {
         console.log("Google login failed");
     };
 
     return(
+        <>
+        {loading && (
+            <LoadingFallback
+                message="Signing you in..."
+                subMessage="Please wait while the website is loading..."
+            />
+        )}
         <motion.div className="w-full md:h-screen h-auto py-8"
         initial="initial"
         animate="in"
@@ -160,6 +148,7 @@ const Login=()=>{
                 </div>
             </div>
         </motion.div>
+        </>
     )
 }
 

@@ -160,7 +160,7 @@ const Navbar=(props)=>{
                     }}>
                 <Box p={2} width='250px' textAlign='left' role='presentation' sx={{ backgroundColor: isDark ? '#1f2937' : '#ffffff' }}>
                 <motion.h1
-                className={`text-center font-semibold text-xl sm:text-2xl ${isDark ? 'text-gray-200' : 'text-headingcolor'}`}
+                className={`text-center font-semibold text-xl sm:text-2xl ${isDark ? 'text-white' : 'text-headingcolor'}`}
                 initial="hidden"
                 animate="visible"
                 variants={textVariants}
@@ -168,7 +168,7 @@ const Navbar=(props)=>{
                     <div className="mt-4 space-y-1">
                         {
                             logined && (
-                                <h1 className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'hover:bg-gray-700 hover:text-indigo-400' : 'hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-500' : 'hover:border-indigo-600'}`}><Link to='/mytrips' onClick={()=>setIsDrawerOpen(false)}>My Bookings</Link></h1>
+                                <h1 className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'text-gray-100 hover:bg-gray-700 hover:text-indigo-300' : 'text-gray-800 hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-400' : 'hover:border-indigo-600'}`}><Link to='/mytrips' onClick={()=>setIsDrawerOpen(false)}>My Bookings</Link></h1>
                             )
                         }
                         {items.map((item, index) => (
@@ -186,7 +186,7 @@ const Navbar=(props)=>{
                                     duration:1,
                                 }} 
                                 key={index}
-                                className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'hover:bg-gray-700 hover:text-indigo-400' : 'hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-500' : 'hover:border-indigo-600'}`}
+                                className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'text-gray-100 hover:bg-gray-700 hover:text-indigo-300' : 'text-gray-800 hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-400' : 'hover:border-indigo-600'}`}
                             >
                                 <Link to={item.link} onClick={() => setIsDrawerOpen(false)}>{item.text}</Link>
                             </motion.h1>
@@ -205,7 +205,7 @@ const Navbar=(props)=>{
                                 transition={{
                                     ease:"easeInOut",
                                     duration:1,
-                                }}  className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'hover:bg-gray-700 hover:text-indigo-400' : 'hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-500' : 'hover:border-indigo-600'}`}><Link to='/myprofile' onClick={()=>setIsDrawerOpen(false)}>My Account</Link></motion.h1>
+                                }}  className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'text-gray-100 hover:bg-gray-700 hover:text-indigo-300' : 'text-gray-800 hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-400' : 'hover:border-indigo-600'}`}><Link to='/myprofile' onClick={()=>setIsDrawerOpen(false)}>My Account</Link></motion.h1>
                             )
                         }
                             <motion.h1 
@@ -220,33 +220,33 @@ const Navbar=(props)=>{
                         transition={{
                             ease:"easeInOut",
                             duration:1,
-                        }}  className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'hover:bg-gray-700 hover:text-indigo-400' : 'hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-500' : 'hover:border-indigo-600'}`}>Settings</motion.h1>
+                        }}  className={`font-medium text-sm sm:text-md text-left p-2.5 sm:p-3 ${isDark ? 'text-gray-100 hover:bg-gray-700 hover:text-indigo-300' : 'text-gray-800 hover:bg-indigo-50 hover:text-indigo-600'} rounded-lg cursor-pointer transition-all duration-200 border-l-4 border-transparent ${isDark ? 'hover:border-indigo-400' : 'hover:border-indigo-600'}`}>Settings</motion.h1>
                     </div>
                 </Box>
             </Drawer>
             <div className="space-x-2 sm:space-x-3 md:space-x-4 lg:space-x-6 flex flex-row items-center relative">
                 <div className="flex flex-col relative dropdown-container">
-                    <h1 className={`md:block hidden ${isDark ? 'text-gray-300 hover:text-indigo-400' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={()=>setDropdownVisible(!dropdownVisible)}>Booking Form</h1>
+                    <h1 className={`md:block hidden ${isDark ? 'text-gray-100 hover:text-indigo-300' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={()=>setDropdownVisible(!dropdownVisible)}>Booking Form</h1>
                     {
                         dropdownVisible && 
                         <div className={`absolute top-full left-0 mt-2 flex flex-col ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'} shadow-2xl rounded-lg border overflow-hidden min-w-[160px] sm:min-w-[180px] z-[100]`}>
                             <Link to='/flights' onClick={()=>setDropdownVisible(false)}>
-                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-300 hover:text-indigo-400 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Flights</h1>
+                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-100 hover:text-indigo-300 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Flights</h1>
                             </Link>
                             <Link to='/trains' onClick={()=>setDropdownVisible(false)}>
-                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-300 hover:text-indigo-400 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Trains</h1>
+                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-100 hover:text-indigo-300 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Trains</h1>
                             </Link>
                             <Link to='/hotels' onClick={()=>setDropdownVisible(false)}>
-                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-300 hover:text-indigo-400 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Hotels</h1>
+                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-100 hover:text-indigo-300 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer border-b ${isDark ? 'border-gray-700' : 'border-gray-100'}`}>Hotels</h1>
                             </Link>
                             <Link to='/cabs' onClick={()=>setDropdownVisible(false)}>
-                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-300 hover:text-indigo-400 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer`}>Cabs</h1>
+                                <h1 className={`px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-md ${isDark ? 'text-gray-100 hover:text-indigo-300 hover:bg-gray-700' : 'text-gray-700 hover:text-indigo-600 hover:bg-indigo-50'} font-medium transition-all duration-200 cursor-pointer`}>Cabs</h1>
                             </Link>
                         </div>
                     }
                 </div>
-                <h1 className={`md:block hidden ${isDark ? 'text-gray-300 hover:text-indigo-400' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={handleDiscover}>Discover</h1>
-                <h1 className={`md:block hidden ${isDark ? 'text-gray-300 hover:text-indigo-400' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={()=>setIsDrawerOpen(true)}>Services</h1>
+                <h1 className={`md:block hidden ${isDark ? 'text-gray-100 hover:text-indigo-300' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={handleDiscover}>Discover</h1>
+                <h1 className={`md:block hidden ${isDark ? 'text-gray-100 hover:text-indigo-300' : 'text-gray-700 hover:text-indigo-600'} font-semibold transition-colors duration-200 text-sm sm:text-md cursor-pointer px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg ${isDark ? 'hover:bg-gray-700' : 'hover:bg-indigo-50'}`} onClick={()=>setIsDrawerOpen(true)}>Services</h1>
                 
                 {/* Theme Toggle Button */}
                 <button

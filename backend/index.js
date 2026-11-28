@@ -19,7 +19,7 @@ import { createTrain, getTrains } from "./controllers/trainController.js";
 import { createStation, getStations } from "./controllers/stationController.js";
 import { getAllPlaces, getParticularPlaceDetail, putPlace } from "./controllers/places.js";
 import { handleLogout } from "./controllers/logout.js";
-import { chatbot } from "./controllers/chatbot.js";
+import { chatbot, getChatbotSession } from "./controllers/chatbot.js";
 import dotenv from 'dotenv';
 import { forgetPassword, forgetPasswordEmail } from "./controllers/password.js";
 import { createOrder, verifyPayment } from "./controllers/payments.js";
@@ -159,6 +159,7 @@ app.get("/api/places",getAllPlaces);
 app.get("/api/places/:id",getParticularPlaceDetail);
 app.post("/api/places",putPlace);
 
+app.get('/api/chat', getChatbotSession);
 app.post('/api/chat', chatbot);
 
 const PORT=process.env.PORT || 8000;

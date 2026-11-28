@@ -16,7 +16,7 @@ export async function handleTrainBookPostData(req,res){
         numberOfTickets:numberOfTickets || 1,
         price:price || 1500
     }
-    if(!email || !category || !fromCity || !destination || !travelDate || !trainNumber || !seatingClass || !numberOfTickets || !price){
+    if(!data.email || !data.category || !data.fromCity || !data.destination || !data.travelDate || !data.trainNumber || !data.seatingClass || !data.numberOfTickets || !data.price){
         return res.status(400).json({
             success: false,
             message: "Kindly fill all the details!!!",

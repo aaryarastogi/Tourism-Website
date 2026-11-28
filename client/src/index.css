@@ -32,8 +32,9 @@ code {
 }
 
 /* Dark Mode input and label overrides */
-.dark h3.text-gray-800 {
-  color: #e2e8f0 !important; /* text-gray-200 */
+.dark .text-left > h3.text-gray-800,
+.dark h3.text-gray-800:not(.keep-dark) {
+  color: #f8fafc !important; /* crisp bright white */
 }
 .dark input[type="date"],
 .dark input[type="time"],
@@ -69,7 +70,7 @@ code {
 
 /* Dark Mode standard TextField overrides for search */
 .dark-search .MuiInputLabel-root {
-  color: #a1a1aa !important; /* text-gray-400 */
+  color: #e2e8f0 !important;
 }
 .dark-search .MuiInput-underline:before {
   border-bottom-color: rgba(255, 255, 255, 0.4) !important;
@@ -79,4 +80,34 @@ code {
 }
 .dark-search .MuiInputBase-input {
   color: #ffffff !important;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-box {
+  background: linear-gradient(
+    90deg,
+    rgba(203, 213, 225, 0.55) 25%,
+    rgba(241, 245, 249, 0.95) 50%,
+    rgba(203, 213, 225, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.5s infinite linear;
+}
+
+.dark .shimmer-box {
+  background: linear-gradient(
+    90deg,
+    rgba(55, 65, 81, 0.7) 25%,
+    rgba(107, 114, 128, 0.85) 50%,
+    rgba(55, 65, 81, 0.7) 75%
+  );
+  background-size: 200% 100%;
 }

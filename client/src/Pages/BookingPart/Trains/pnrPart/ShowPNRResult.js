@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "../../../../context/ThemeContext";
 
 function ShowPNRResult({pnrResult , pnrError}){
+    const { isDark } = useTheme();
     const data = pnrResult;
     const [showPassengers, setShowPassengers] = useState(false);
 
@@ -24,11 +26,11 @@ function ShowPNRResult({pnrResult , pnrError}){
                 <div className="flex justify-center items-center bg-transparent py-10">
                     <div className="bg-transparent shadow-lg rounded-2xl p-6 w-[80%]">
                         {/* Common PNR Info */}
-                        <h2 className="text-xl font-bold text-center text-gray-800 mb-4">
+                        <h2 className={`text-xl font-bold text-center mb-4 ${isDark ? 'text-white' : 'text-gray-800'}`}>
                         PNR Status
                         </h2>
-                        <p className="text-center text-gray-600 mb-2">PNR: {data.pnr}</p>
-                        <p className="text-center text-gray-600 mb-4">
+                        <p className={`text-center mb-2 ${isDark ? 'text-gray-100' : 'text-gray-600'}`}>PNR: {data.pnr}</p>
+                        <p className={`text-center mb-4 ${isDark ? 'text-gray-100' : 'text-gray-600'}`}>
                         Date of Journey: {data.doj}
                         </p>
 

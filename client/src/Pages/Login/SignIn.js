@@ -3,9 +3,10 @@ import { TextField , styled }from '@mui/material'
 import axios from "axios"
 import { Link, useNavigate } from "react-router-dom";
 import { GoogleLogin , GoogleOAuthProvider } from "@react-oauth/google";
-import { jwtDecode } from "jwt-decode";
 import {motion} from 'framer-motion'
 import backend_url from "../../config";
+import LoadingFallback from "../../components/LoadingFallback";
+import { authenticateWithGoogle } from "../../Auth/Auth";
 
 const EmailStyling=styled(TextField)(({ theme }) => ({
   width: '15rem',
@@ -41,21 +42,25 @@ const SignIn=()=>{
         window.scrollTo(0, 0);
     }, []);
     const[username,setUsername]=useState();
-    const[email,setEmail]=useState();
-    const[password,setPassword]=useState();
+    const[email,setEmail]=useState("");
+    const[password,setPassword]=useState("");
     const[phoneNumber,setPhoneNumber]=useState();
+    const[loading,setLoading]=useState(false);
     const navigate=useNavigate()
     let name="";
     let login=false;
 
     const submit = async (e) => {
         e.preventDefault();
+        if (loading) return;
 
         if (!email || !password) {
             alert("Enter all the details!");
             return;
         }
 
+        let isSuccess = false;
+        setLoading(true);
         try {
             const res = await axios.post(`${backend_url}/signin`, {
             email,
@@ -73,6 +78,7 @@ const SignIn=()=>{
             }
 
             if (res.data.message === "success") {
+            isSuccess = true;
             alert("Login successful");
 
             localStorage.setItem("token", res.data.token);
@@ -84,49 +90,36 @@ const SignIn=()=>{
         } catch (err) {
             alert("Something went wrong");
             console.log(err);
+        } finally {
+            // Keep the loading fallback visible while navigating and reloading on success.
+            if (!isSuccess) {
+                setLoading(false);
+            }
         }
     };
     
     console.log(localStorage.getItem('token'));
 
-    const responseSuccessGoogle = async (credentialResponse) => {
-        try {
-            console.log("Google credential:", credentialResponse);
-
-            const { credential } = credentialResponse; 
-            const decoded = jwtDecode(credential);
-            console.log("Decoded user:", decoded);
-
-            const res = await fetch(`${backend_url}/api/authenticate`, {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${credential}`,
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ token: credential }),
-            });
-
-            const data = await res.json();
-            console.log("Server response:", data);
-
-            if (data.success) {
-                localStorage.setItem("token", data.token);
-                localStorage.setItem("login", true);
-                navigate("/", { state: { id: data.user.username, login: true } });
-                window.location.reload();
-            } else {
-                console.error("Authentication failed:", data.message);
-            }
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    };
+    const responseSuccessGoogle = (credentialResponse) =>
+        authenticateWithGoogle({
+            credentialResponse,
+            navigate,
+            setLoading,
+            isLoading: loading,
+        });
 
     const responseFailureGoogle = () => {
         console.log("Google login failed");
     };
 
     return(
+        <>
+        {loading && (
+            <LoadingFallback
+                message="Signing you in..."
+                subMessage="Please wait while the website is loading..."
+            />
+        )}
         <motion.div className="w-full md:h-screen h-auto py-8"
         initial="initial"
         animate="in"
@@ -149,10 +142,18 @@ const SignIn=()=>{
                     </div>
                     </GoogleOAuthProvider>
                     <h1 className="text-md text-gray-500">or use your email account</h1>
-                    <EmailStyling label="Email" variant="outlined" value={email} onChange={e=> setEmail(e.target.value)} required={true}/>
-                    <EmailStyling  label="Password"  type="password" variant="outlined" value={password} onChange={e=> setPassword(e.target.value)} required={true}/>
-                    <h1 className="mx-auto text-gray-600 cursor-pointer" onClick={()=> navigate('/reset-password')}>Forgot your password</h1>
-                    <div className="uppercase p-2 font-semibold text-white text-xl cursor-pointer bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full px-8 w-36 mx-auto" onClick={submit}>Sign in</div>
+                    <form onSubmit={submit} noValidate className="space-y-4 flex flex-col items-center">
+                        <EmailStyling label="Email" variant="outlined" value={email} onChange={e=> setEmail(e.target.value)} required={true}/>
+                        <EmailStyling label="Password" type="password" variant="outlined" value={password} onChange={e=> setPassword(e.target.value)} required={true}/>
+                        <h1 className="mx-auto text-gray-600 cursor-pointer" onClick={()=> navigate('/reset-password')}>Forgot your password</h1>
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="uppercase p-2 font-semibold text-white text-xl cursor-pointer bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full px-8 w-36 mx-auto disabled:opacity-60"
+                        >
+                            {loading ? "Loading..." : "Sign in"}
+                        </button>
+                    </form>
                 </div>
                 </div>
                 
@@ -164,6 +165,7 @@ const SignIn=()=>{
 
             </div>
         </motion.div>
+        </>
     )
 }
 

@@ -54,7 +54,7 @@ const Explore =()=>{
     return(
         <div id='discover' className='py-12 px-4 md:px-8'>
             <div className='flex flex-col md:flex-row md:items-center md:justify-between py-6 mb-8'>
-                <h1 className='text-start md:ml-10 ml-2 capitalize md:text-4xl text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4 md:mb-0'>Find Popular Destinations</h1>
+                <h1 className={`text-start md:ml-10 ml-2 capitalize md:text-4xl text-2xl font-bold bg-gradient-to-r ${isDark ? 'from-indigo-300 to-purple-300' : 'from-indigo-600 to-purple-600'} bg-clip-text text-transparent mb-4 md:mb-0`}>Find Popular Destinations</h1>
                 <SearchStyle 
                     onChange={(e)=>setSearch(e.target.value)}
                     id="standard-search" label="Search destinations..." type="search" variant="standard"
@@ -106,8 +106,8 @@ const Explore =()=>{
                                     <div className='absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
                                 </div>
                                 <div className='space-y-1'>
-                                    <h1 className={`text-lg mx-2 text-center font-bold ${isDark ? 'text-gray-200 group-hover:text-indigo-400' : 'text-gray-800 group-hover:text-indigo-600'} transition-colors duration-300`}>{place.name}</h1>
-                                    <p className={`text-sm mx-2 text-center font-medium ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{place.city}</p>
+                                    <h1 className={`text-lg mx-2 text-center font-bold ${isDark ? 'text-white group-hover:text-indigo-300' : 'text-gray-800 group-hover:text-indigo-600'} transition-colors duration-300`}>{place.name}</h1>
+                                    <p className={`text-sm mx-2 text-center font-medium ${isDark ? 'text-indigo-200' : 'text-gray-500'}`}>{place.city}</p>
                                 </div>
                             </motion.div>
                         </Link>
